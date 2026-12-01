@@ -10,13 +10,10 @@ use deboa::{
 use deboa_tokio::cert::DeboaCertificate;
 use http::{StatusCode, Version};
 use serde::Deserialize;
-use std::{
-    net::{IpAddr, Ipv4Addr},
-    path::Path,
-};
+use std::{net::Ipv4Addr, path::Path};
 use tokio::fs::read_to_string;
 use vetis::{VetisServer, VetisTestResult, host::HostConfig, security::TlsConfig};
-use vetis_tokio::{ServerConfig, Vetis, host::Host};
+use vetis_tokio::{ServerConfig, Vetis};
 
 #[allow(unused)]
 #[derive(Deserialize, Clone)]
@@ -53,7 +50,7 @@ async fn test_from_file() -> VetisTestResult<()> {
                 )
                 .to_be(truthy());
 
-                let mut server = Vetis::from_config(config.server).await?;
+                let mut server = Vetis::from_config(config.server);
                 server
                     .start()
                     .await?;

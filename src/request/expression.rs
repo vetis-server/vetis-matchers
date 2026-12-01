@@ -30,7 +30,7 @@ impl MatcherConfigBuilder {
     }
 }
 
-#[derive(Clone, Serialize, Deserialize)]
+#[derive(Clone, Serialize, Deserialize, Debug)]
 /// A struct with cel matcher configuration.
 ///
 /// # Fields
@@ -104,6 +104,6 @@ impl Matcher for ExpressionMatcher {
             return false;
         };
 
-        if let Ok(Bool(res)) = program.execute(&context) { res } else { false }
+        if let Ok(Bool(res)) = program.execute(context) { res } else { false }
     }
 }

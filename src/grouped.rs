@@ -39,7 +39,7 @@ impl MatcherConfigBuilder {
     }
 }
 
-#[derive(Clone, Serialize, Deserialize)]
+#[derive(Clone, Serialize, Deserialize, Debug)]
 /// A struct with header matcher configuration.
 ///
 /// # Fields
@@ -77,7 +77,7 @@ impl MatcherConfig {
     /// # Returns
     ///
     /// * `&String` - Header field.
-    pub fn matchers(&self) -> &Box<[Box<dyn vetis::matcher::MatcherConfig>]> {
+    pub fn matchers(&self) -> &[Box<dyn vetis::matcher::MatcherConfig>] {
         &self.matchers
     }
 }
@@ -117,6 +117,6 @@ impl Matcher for GroupedMatcher {
             return false;
         };
 
-        if let Ok(Bool(res)) = program.execute(&context) { res } else { false }
+        if let Ok(Bool(res)) = program.execute(context) { res } else { false }
     }
 }

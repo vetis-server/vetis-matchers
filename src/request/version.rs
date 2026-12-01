@@ -1,7 +1,10 @@
 use cel::{Context, Env, Program, Value::Bool};
 use compact_str::ToCompactString;
 use serde::{Deserialize, Serialize};
-use std::{fmt::Debug, sync::Arc};
+use std::{
+    fmt::{Debug, Display},
+    sync::Arc,
+};
 use vetis::{Str, VetisResult, errors::VetisError, matcher::Matcher};
 
 /// Matcher config builder
@@ -46,9 +49,9 @@ pub struct MatcherConfig {
     specs: Box<[Str]>,
 }
 
-impl ToString for MatcherConfig {
-    fn to_string(&self) -> String {
-        format!("{:?}", self)
+impl Display for MatcherConfig {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{:?}", self)
     }
 }
 
@@ -85,8 +88,8 @@ impl MatcherConfig {
     ///
     /// # Returns
     ///
-    /// * `&Box[Str]>` - Header field.
-    pub fn specs(&self) -> &Box<[Str]> {
+    /// * `&[Str]` - Header field.
+    pub fn specs(&self) -> &[Str] {
         &self.specs
     }
 }
@@ -123,6 +126,6 @@ impl Matcher for VersionMatcher {
             return false;
         };
 
-        if let Ok(Bool(res)) = program.execute(&context) { res } else { false }
+        if let Ok(Bool(res)) = program.execute(context) { res } else { false }
     }
 }

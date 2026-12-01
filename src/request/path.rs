@@ -39,7 +39,7 @@ impl MatcherConfigBuilder {
     }
 }
 
-#[derive(Clone, Serialize, Deserialize)]
+#[derive(Clone, Serialize, Deserialize, Debug)]
 /// A struct with path matcher configuration.
 ///
 /// # Fields
@@ -76,7 +76,7 @@ impl MatcherConfig {
     /// # Returns
     ///
     /// * `&Box<[Str]> ` - List of paths.
-    pub fn paths(&self) -> &Box<[Str]> {
+    pub fn paths(&self) -> &[Str] {
         &self.paths
     }
 
@@ -117,8 +117,7 @@ impl Matcher for PathMatcher {
             engine
                 .compile(&format!(
                     "path({:?})",
-                    &self
-                        .config
+                    self.config
                         .paths()
                         .join(",")
                 ))
@@ -132,6 +131,6 @@ impl Matcher for PathMatcher {
             return false;
         };
 
-        if let Ok(Bool(res)) = program.execute(&context) { res } else { false }
+        if let Ok(Bool(res)) = program.execute(context) { res } else { false }
     }
 }

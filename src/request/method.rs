@@ -1,4 +1,7 @@
-use std::{fmt::Debug, sync::Arc};
+use std::{
+    fmt::{Debug, Display},
+    sync::Arc,
+};
 
 use cel::{Context, Env, Program, Value::Bool};
 use compact_str::ToCompactString;
@@ -47,9 +50,9 @@ pub struct MatcherConfig {
     verbs: Box<[Str]>,
 }
 
-impl ToString for MatcherConfig {
-    fn to_string(&self) -> String {
-        format!("{:?}", self)
+impl Display for MatcherConfig {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{:?}", self)
     }
 }
 
@@ -86,8 +89,8 @@ impl MatcherConfig {
     ///
     /// # Returns
     ///
-    /// * `&Box<[Str]>` - Verbs.
-    pub fn verbs(&self) -> &Box<[Str]> {
+    /// * `&[Str]` - Verbs.
+    pub fn verbs(&self) -> &[Str] {
         &self.verbs
     }
 }
@@ -101,7 +104,7 @@ pub struct MethodMatcher {
 impl MethodMatcher {
     /// Create a new header matcher
     pub fn new(config: MatcherConfig) -> Self {
-        MethodMatcher { config: config, program: None }
+        MethodMatcher { config, program: None }
     }
 }
 
@@ -124,6 +127,6 @@ impl Matcher for MethodMatcher {
             return false;
         };
 
-        if let Ok(Bool(res)) = program.execute(&context) { res } else { false }
+        if let Ok(Bool(res)) = program.execute(context) { res } else { false }
     }
 }

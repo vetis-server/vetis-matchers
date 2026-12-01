@@ -8,7 +8,7 @@ use std::{
 };
 use vetis::Request;
 
-fn create_request<'a>() -> Request {
+fn create_request() -> Request {
     let mut inner_request = HttpRequest::builder()
         .uri("https://www.google.com/")
         .version(Version::HTTP_11)
@@ -44,7 +44,7 @@ fn test_client_ip() {
         .execute(&context)
         .unwrap();
 
-    assert!(matches!(value, cel::Value::Bool(value) if value == true ))
+    assert!(matches!(value, cel::Value::Bool(value) if value ))
 }
 
 #[test]
@@ -68,7 +68,7 @@ fn test_method() {
         .execute(&context)
         .unwrap();
 
-    assert!(matches!(value, cel::Value::Bool(value) if value == true ))
+    assert!(matches!(value, cel::Value::Bool(value) if value ))
 }
 
 #[test]
@@ -92,7 +92,7 @@ fn test_host() {
         .execute(&context)
         .unwrap();
 
-    assert!(matches!(value, cel::Value::Bool(value) if value == true ))
+    assert!(matches!(value, cel::Value::Bool(value) if value ))
 }
 
 #[test]
@@ -116,7 +116,7 @@ fn test_scheme() {
         .execute(&context)
         .unwrap();
 
-    assert!(matches!(value, cel::Value::Bool(value) if value == true ))
+    assert!(matches!(value, cel::Value::Bool(value) if value ))
 }
 
 #[test]
@@ -140,5 +140,5 @@ fn test_version() {
         .execute(&context)
         .unwrap();
 
-    assert!(matches!(value, cel::Value::Bool(value) if value == true ))
+    assert!(matches!(value, cel::Value::Bool(value) if value ))
 }
