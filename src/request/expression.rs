@@ -2,11 +2,11 @@ use cel::{Context, Env, Program, Value::Bool};
 use compact_str::ToCompactString;
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
-use vetis::{VetisResult, errors::VetisError, matcher::Matcher};
+use vetis::{Str, VetisResult, errors::VetisError, matcher::Matcher};
 
 /// Matcher config builder
 pub struct MatcherConfigBuilder {
-    expression: String,
+    expression: Str,
 }
 
 impl MatcherConfigBuilder {
@@ -38,7 +38,7 @@ impl MatcherConfigBuilder {
 /// * `expression` - CEL expression to evaluate.
 /// ```
 pub struct MatcherConfig {
-    expression: String,
+    expression: Str,
 }
 
 #[typetag::serde(name = "expression")]
@@ -70,6 +70,15 @@ impl MatcherConfig {
     pub fn expression(&self) -> &str {
         &self.expression
     }
+
+    /// Return mutable expression
+    ///
+    /// # Returns
+    ///
+    /// * `&mut String` - Rewrite mode.
+    pub fn expression_mut(&mut self) -> &mut Str {
+        &mut self.expression
+    }
 }
 
 /// CEL expression matcher
@@ -82,6 +91,16 @@ impl ExpressionMatcher {
     /// Create a new CEL expression matcher
     pub fn new(config: MatcherConfig) -> Self {
         ExpressionMatcher { config, program: None }
+    }
+
+    /// Return reference to the hook configuration
+    pub fn config(&self) -> &MatcherConfig {
+        &self.config
+    }
+
+    /// Return mutable reference to the hook configuration
+    pub fn config_mut(&mut self) -> &mut MatcherConfig {
+        &mut self.config
     }
 }
 

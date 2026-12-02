@@ -96,6 +96,15 @@ impl MatcherConfig {
     pub fn protos(&self) -> &[Str] {
         &self.protos
     }
+
+    /// Return mutable reference to the protos
+    ///
+    /// # Returns
+    ///
+    /// * `&mut [Str]` - Protocols versions.
+    pub fn protos_mut(&mut self) -> &mut [Str] {
+        &mut self.protos
+    }
 }
 
 /// Header matcher
@@ -108,6 +117,16 @@ impl SchemeMatcher {
     /// Create a new header matcher
     pub fn new(config: MatcherConfig) -> Self {
         SchemeMatcher { config, program: None }
+    }
+
+    /// Return reference to the hook configuration
+    pub fn config(&self) -> &MatcherConfig {
+        &self.config
+    }
+
+    /// Return mutable reference to the hook configuration
+    pub fn config_mut(&mut self) -> &mut MatcherConfig {
+        &mut self.config
     }
 }
 

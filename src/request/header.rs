@@ -117,6 +117,15 @@ impl MatcherConfig {
         &self.field
     }
 
+    /// Return mutable reference to the field
+    ///
+    /// # Returns
+    ///
+    /// * `&mut str` - Header field.
+    pub fn field_mut(&mut self) -> &mut str {
+        &mut self.field
+    }
+
     /// Return value
     ///
     /// # Returns
@@ -124,6 +133,15 @@ impl MatcherConfig {
     /// * `&str` - Header value.
     pub fn value(&self) -> &str {
         &self.value
+    }
+
+    /// Return mutable reference to the value
+    ///
+    /// # Returns
+    ///
+    /// * `&mut str` - Header value.
+    pub fn value_mut(&mut self) -> &mut str {
+        &mut self.value
     }
 }
 
@@ -137,6 +155,16 @@ impl HeaderMatcher {
     /// Create a new header matcher
     pub fn new(config: MatcherConfig) -> Self {
         HeaderMatcher { config, program: None }
+    }
+
+    /// Return reference to the hook configuration
+    pub fn config(&self) -> &MatcherConfig {
+        &self.config
+    }
+
+    /// Return mutable reference to the hook configuration
+    pub fn config_mut(&mut self) -> &mut MatcherConfig {
+        &mut self.config
     }
 }
 

@@ -85,7 +85,7 @@ impl MatcherConfig {
     /// # Returns
     ///
     /// * `&mut Box<[Str]>` - Mutable list of paths.
-    pub fn paths_mut(&mut self) -> &mut Box<[Str]> {
+    pub fn paths_mut(&mut self) -> &mut [Str] {
         &mut self.paths
     }
 }
@@ -104,6 +104,16 @@ impl PathMatcher {
     /// * `config` - Matcher configuration
     pub fn new(config: MatcherConfig) -> Self {
         PathMatcher { config, program: None }
+    }
+
+    /// Return reference to the hook configuration
+    pub fn config(&self) -> &MatcherConfig {
+        &self.config
+    }
+
+    /// Return mutable reference to the hook configuration
+    pub fn config_mut(&mut self) -> &mut MatcherConfig {
+        &mut self.config
     }
 }
 

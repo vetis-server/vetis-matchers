@@ -93,6 +93,15 @@ impl MatcherConfig {
     pub fn verbs(&self) -> &[Str] {
         &self.verbs
     }
+
+    /// Return mutable reference to the verbs
+    ///
+    /// # Returns
+    ///
+    /// * `&mut [Str]` - Verbs.
+    pub fn verbs_mut(&mut self) -> &mut [Str] {
+        &mut self.verbs
+    }
 }
 
 /// Method matcher
@@ -105,6 +114,16 @@ impl MethodMatcher {
     /// Create a new header matcher
     pub fn new(config: MatcherConfig) -> Self {
         MethodMatcher { config, program: None }
+    }
+
+    /// Return reference to the hook configuration
+    pub fn config(&self) -> &MatcherConfig {
+        &self.config
+    }
+
+    /// Return mutable reference to the hook configuration
+    pub fn config_mut(&mut self) -> &mut MatcherConfig {
+        &mut self.config
     }
 }
 

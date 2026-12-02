@@ -91,6 +91,15 @@ impl MatcherConfig {
     pub fn pattern(&self) -> &str {
         &self.pattern
     }
+
+    /// Return mutable reference to the pattern
+    ///
+    /// # Returns
+    ///
+    /// * `&mut String` - Regex pattern.
+    pub fn pattern_mut(&mut self) -> &mut str {
+        &mut self.pattern
+    }
 }
 
 /// Header matcher
@@ -103,6 +112,16 @@ impl UrlPatternMatcher {
     /// Create a new header matcher
     pub fn new(config: MatcherConfig) -> Self {
         UrlPatternMatcher { config, program: None }
+    }
+
+    /// Return reference to the hook configuration
+    pub fn config(&self) -> &MatcherConfig {
+        &self.config
+    }
+
+    /// Return mutable reference to the hook configuration
+    pub fn config_mut(&mut self) -> &mut MatcherConfig {
+        &mut self.config
     }
 }
 

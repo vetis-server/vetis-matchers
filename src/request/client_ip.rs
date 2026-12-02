@@ -96,6 +96,15 @@ impl MatcherConfig {
     pub fn ranges(&self) -> &[Str] {
         &self.ranges
     }
+
+    /// Return mutable reference to the ranges
+    ///
+    /// # Returns
+    ///
+    /// * `&mut [Str]` - Header field.
+    pub fn ranges_mut(&mut self) -> &mut [Str] {
+        &mut self.ranges
+    }
 }
 
 /// Header matcher
@@ -108,6 +117,16 @@ impl ClientIpMatcher {
     /// Create a new header matcher
     pub fn new(config: MatcherConfig) -> Self {
         ClientIpMatcher { config, program: None }
+    }
+
+    /// Return reference to the hook configuration
+    pub fn config(&self) -> &MatcherConfig {
+        &self.config
+    }
+
+    /// Return mutable reference to the hook configuration
+    pub fn config_mut(&mut self) -> &mut MatcherConfig {
+        &mut self.config
     }
 }
 
