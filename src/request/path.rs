@@ -1,7 +1,10 @@
 use cel::{Context, Env, Program, Value::Bool};
 use compact_str::ToCompactString;
 use serde::{Deserialize, Serialize};
-use std::sync::Arc;
+use std::{
+    fmt::{Debug, Display},
+    sync::Arc,
+};
 use vetis::{Str, VetisResult, errors::VetisError, matcher::Matcher};
 
 /// Matcher config builder
@@ -39,7 +42,7 @@ impl MatcherConfigBuilder {
     }
 }
 
-#[derive(Clone, Serialize, Deserialize, Debug)]
+#[derive(Clone, Serialize, Deserialize)]
 /// A struct with path matcher configuration.
 ///
 /// # Fields
@@ -48,6 +51,20 @@ impl MatcherConfigBuilder {
 /// ```
 pub struct MatcherConfig {
     paths: Box<[Str]>,
+}
+
+impl Display for MatcherConfig {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "path({:?})", self.paths.join(","))
+    }
+}
+
+impl Debug for MatcherConfig {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_tuple("method")
+            .field(&self.paths.join(","))
+            .finish()
+    }
 }
 
 #[typetag::serde(name = "path")]
@@ -125,12 +142,11 @@ impl Matcher for PathMatcher {
         paths.sort_by(|a, b| b.cmp(a));
         self.program = Some(
             engine
-                .compile(&format!(
-                    "path({:?})",
-                    self.config
-                        .paths()
-                        .join(",")
-                ))
+                .compile(
+                    &self
+                        .config
+                        .to_string(),
+                )
                 .map_err(|e| VetisError::matcher(e.to_compact_string()))?,
         );
         Ok(())

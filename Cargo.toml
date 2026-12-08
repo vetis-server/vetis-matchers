@@ -29,9 +29,9 @@ typetag = "0.2.21"
 vetis = { path = "../vetis/vetis" }
 
 [dev-dependencies]
-caramelo = "0.1.5"
-deboa = { version = "0.1.5" }
-deboa-tokio = { version = "0.1.4", default-features = false, features = [
+caramelo = "0.1.6"
+deboa = { version = "0.1.8" }
+deboa-tokio = { version = "0.2.0", default-features = false, features = [
   "http2",
   "rust-tls",
   "default-rustls-provider",

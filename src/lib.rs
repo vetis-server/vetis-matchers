@@ -2,8 +2,10 @@
 #![deny(missing_docs)]
 /// Expression support
 pub mod expr;
-/// Grouped matched
+/// Grouped matcher
 pub(crate) mod grouped;
+/// Not matcher
+pub(crate) mod not;
 /// Request matchers
 pub mod request;
 /// Response matchers
@@ -15,4 +17,8 @@ mod tests;
 pub use grouped::{
     GroupedMatcher, MatcherConfig as GroupedMatcherConfig,
     MatcherConfigBuilder as GroupedMatcherConfigBuilder,
+};
+
+pub use not::{
+    MatcherConfig as NotMatcherConfig, MatcherConfigBuilder as NotMatcherConfigBuilder, NotMatcher,
 };
