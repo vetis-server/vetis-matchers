@@ -22,8 +22,9 @@ default = []
 cel = "0.16.0"
 compact_str = { version = "0.10.0", features = ["serde", "smallvec"] }
 http = "1.6.0"
+moka = { version = "0.12.16", features = ["sync"] }
 regex = "1.13.1"
-serde = { version = "1.0.228", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 simplematch = "0.3.1"
 typetag = "0.2.21"
 vetis = { path = "../vetis/vetis" }

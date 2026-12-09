@@ -42,8 +42,7 @@ impl<'a> MatcherConfigBuilder<'a> {
 ///
 /// # Fields
 ///
-/// * `pattern` - Target uri to regex to matchw with.
-/// * `replacement` - The replacement uri.
+/// * `pattern` - Target uri to regex to match with.
 /// ```
 pub struct MatcherConfig {
     pattern: Str,
@@ -51,7 +50,7 @@ pub struct MatcherConfig {
 
 impl Display for MatcherConfig {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{:?}", self)
+        write!(f, "path_regex({:?})", self)
     }
 }
 

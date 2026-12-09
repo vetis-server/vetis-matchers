@@ -1,3 +1,5 @@
+use std::sync::{Arc, OnceLock};
+
 use crate::expr::extensions::{ACCUMULATOR, extreme, is_string_list, may_be_string};
 use cel::{
     DeclarationError, Env, IdedExpr, Library, ParseError, add_overload,
@@ -13,8 +15,20 @@ use cel::{
     },
     parser::{Macro, MacroExprHelper},
 };
-use regex::Regex;
+use regex::{Regex, RegexBuilder};
 use simplematch::dowild;
+
+const MAX_PATTERN_LEN: usize = 512;
+const MAX_TARGET_LEN: usize = 65_536; // 64 KB
+
+fn regex_cache() -> &'static moka::sync::Cache<String, Arc<Regex>> {
+    static CACHE: OnceLock<moka::sync::Cache<String, Arc<Regex>>> = OnceLock::new();
+    CACHE.get_or_init(|| {
+        moka::sync::Cache::builder()
+            .max_capacity(256) // Prevent unbounded memory growth
+            .build()
+    })
+}
 
 /// Add extension to CEL
 pub fn extension(env: &mut Env) -> Result<(), DeclarationError> {
@@ -47,6 +61,10 @@ impl Library for Request {
         env.add_macro(Macro::global_var_arg("header", |helper, _, args| {
             extreme(helper, "request", args, "header", "req.@header")
         }))?;
+        add_overload!(env, fn header_regex: (CelMap, CelString, CelString) -> CelBool, name = "req.@header_regex")?;
+        env.add_macro(Macro::global_var_arg("header_regex", |helper, _, args| {
+            extreme(helper, "request", args, "header_regex", "req.@header_regex")
+        }))?;
         add_overload!(env, fn scheme: (CelMap, CelList) -> CelBool, name = "req.@scheme")?;
         env.add_macro(Macro::global_var_arg("scheme", |helper, _, args| {
             extreme(helper, "request", args, "scheme", "req.@scheme")
@@ -58,6 +76,10 @@ impl Library for Request {
         add_overload!(env, fn path: (CelMap, CelList) -> CelBool, name = "req.@path")?;
         env.add_macro(Macro::global_var_arg("path", |helper, _, args| {
             extreme(helper, "request", args, "path", "req.@path")
+        }))?;
+        add_overload!(env, fn path_regex: (CelMap, CelString) -> CelBool, name = "req.@path_regex")?;
+        env.add_macro(Macro::global_var_arg("path_regex", |helper, _, args| {
+            extreme(helper, "request", args, "path_regex", "req.@path_regex")
         }))?;
         add_overload!(env, fn query: (CelMap, CelMap) -> CelBool, name = "req.@query")?;
         env.add_macro(Macro::global_var_arg("query", |helper, _, args| {
@@ -153,13 +175,29 @@ pub fn method(request: &CelMap, args: &CelList) -> CelBool {
 }
 
 /// Check if request header field has this value using regex
-pub fn header_regex(request: &CelMap, field: &CelString, value: &CelString) -> CelBool {
+pub fn header_regex(request: &CelMap, field: &CelString, pattern: &CelString) -> CelBool {
+    if pattern.len() > MAX_PATTERN_LEN {
+        return CelBool::FALSE;
+    }
+
     if let Some((_, val)) = request.get_key_value(&CelMapKey::String("headers".into())) {
         let Some(map) = val.downcast_ref::<CelMap>() else { return CelBool::FALSE };
         if let Some(header) = map.get(&CelMapKey::String(field.to_owned()))
             && let Some(header_value) = header.downcast_ref::<CelString>()
         {
-            let Ok(regex) = Regex::new(value.inner()) else { return CelBool::FALSE };
+            if header_value.len() > MAX_TARGET_LEN {
+                return CelBool::FALSE;
+            }
+
+            let Ok(regex) = regex_cache().try_get_with(pattern.to_string(), || {
+                RegexBuilder::new(pattern)
+                    .size_limit(512 * 1024) // 512 KB max compiled size
+                    .dfa_size_limit(512 * 1024) // 512 KB max DFA cache
+                    .build()
+                    .map(Arc::new)
+            }) else {
+                return CelBool::FALSE;
+            };
             regex
                 .is_match(header_value.inner())
                 .into()
@@ -220,18 +258,24 @@ fn path(request: &CelMap, args: &CelList) -> CelBool {
 }
 
 #[allow(dead_code)]
-fn path_regex(request: &CelMap, args: &CelList) -> CelBool {
+fn path_regex(request: &CelMap, pattern: &CelString) -> CelBool {
+    if pattern.len() > MAX_PATTERN_LEN {
+        return CelBool::FALSE;
+    }
+
     if let Some((_, val)) = request.get_key_value(&CelMapKey::from("path")) {
         let Some(val) = val.downcast_ref::<CelString>() else { return CelBool::FALSE };
-        args.iter()
-            .any(|path| {
-                if let Some(path) = path.downcast_ref::<CelString>() {
-                    let Ok(regex) = Regex::new(path) else { return false };
-                    regex.is_match(val)
-                } else {
-                    false
-                }
-            })
+        let Ok(regex) = regex_cache().try_get_with(pattern.to_string(), || {
+            RegexBuilder::new(pattern)
+                .size_limit(512 * 1024) // 512 KB max compiled size
+                .dfa_size_limit(512 * 1024) // 512 KB max DFA cache
+                .build()
+                .map(Arc::new)
+        }) else {
+            return CelBool::FALSE;
+        };
+        regex
+            .is_match(val)
             .into()
     } else {
         CelBool::FALSE

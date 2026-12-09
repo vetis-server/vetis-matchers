@@ -74,13 +74,13 @@ pub struct MatcherConfig {
 
 impl Display for MatcherConfig {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{:?}", self)
+        write!(f, "header_regex({:?}, {:?})", self.field, self.value)
     }
 }
 
 impl Debug for MatcherConfig {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_tuple("header")
+        f.debug_tuple("header_regex")
             .field(&self.field)
             .field(&self.value)
             .finish()

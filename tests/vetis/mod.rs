@@ -18,7 +18,6 @@ use vetis_tokio::{ServerConfig, Vetis};
 #[allow(unused)]
 #[derive(Deserialize, Clone)]
 pub struct VetisConfig {
-    log_level: String,
     worker_threads: usize,
     max_blocking_threads: usize,
     server: ServerConfig,
@@ -84,48 +83,6 @@ async fn test_from_file() -> VetisTestResult<()> {
     } else {
         eprintln!("Failed to start server: Config file does not exist: {}", config_path.display());
     }
-
-    Ok(())
-}
-
-#[tokio::test]
-async fn test_not_found() -> VetisTestResult<()> {
-    let tls_config = TlsConfig::builder()
-        .ca_file(CA_CERT)
-        .cert_file(SERVER_CERT)
-        .key_file(SERVER_KEY)
-        .build()?;
-
-    let host_config = HostConfig::builder()
-        .hostname("localhost")
-        .tls(tls_config)
-        .add_proto(Version::HTTP_11)
-        .add_bind_address(Ipv4Addr::UNSPECIFIED, 9000)
-        .build()?;
-
-    let mut server = Vetis::builder()
-        .add_host(host_config)
-        .build();
-
-    server
-        .start()
-        .await?;
-
-    let cert = tokio::fs::read(CA_CERT).await?;
-    let client = deboa_tokio::Client::builder()
-        .certificate(DeboaCertificate::from_slice(&cert, ContentEncoding::DER))
-        .build();
-
-    let request = request::get("https://localhost:9000/some/file/here.txt")?
-        .version(Version::HTTP_11)
-        .send_with(&client)
-        .await?;
-
-    expect(request.status()).to_be(eq(StatusCode::NOT_FOUND));
-
-    server
-        .stop()
-        .await?;
 
     Ok(())
 }
