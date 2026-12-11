@@ -20,8 +20,7 @@ impl MatcherConfigBuilder {
     where
         M: vetis::matcher::MatcherConfig + 'static,
     {
-        self.matchers
-            .push(Box::new(matcher));
+        self.matchers.push(Box::new(matcher));
         self
     }
 
@@ -32,9 +31,7 @@ impl MatcherConfigBuilder {
     /// * `VetisResult<MatcherConfig>` - The `MatcherConfig` with the configured settings.
     pub fn build(self) -> VetisResult<MatcherConfig> {
         Ok(MatcherConfig {
-            matchers: self
-                .matchers
-                .into_boxed_slice(),
+            matchers: self.matchers.into_boxed_slice(),
         })
     }
 }
@@ -92,11 +89,7 @@ impl GroupedMatcher {
     /// Create a new header matcher
     pub fn new(config: MatcherConfig) -> Self {
         GroupedMatcher {
-            _matchers: config
-                .matchers
-                .iter()
-                .map(|m| m.boxed_matcher())
-                .collect(),
+            _matchers: config.matchers.iter().map(|m| m.boxed_matcher()).collect(),
             program: None,
         }
     }
@@ -117,6 +110,10 @@ impl Matcher for GroupedMatcher {
             return false;
         };
 
-        if let Ok(Bool(res)) = program.execute(context) { res } else { false }
+        if let Ok(Bool(res)) = program.execute(context) {
+            res
+        } else {
+            false
+        }
     }
 }

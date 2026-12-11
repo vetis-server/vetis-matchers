@@ -19,8 +19,7 @@ impl MatcherConfigBuilder {
     ///
     /// * `Self` - The builder.
     pub fn add_spec(mut self, spec: &str) -> Self {
-        self.specs
-            .push(spec.to_compact_string());
+        self.specs.push(spec.to_compact_string());
         self
     }
 
@@ -31,9 +30,7 @@ impl MatcherConfigBuilder {
     /// * `VetisResult<MatcherConfig>` - The `MatcherConfig` with the configured settings.
     pub fn build(self) -> VetisResult<MatcherConfig> {
         Ok(MatcherConfig {
-            specs: self
-                .specs
-                .into_boxed_slice(),
+            specs: self.specs.into_boxed_slice(),
         })
     }
 }
@@ -81,7 +78,9 @@ impl MatcherConfig {
     ///
     /// * `MatcherConfigBuilder` - The builder.
     pub fn builder() -> MatcherConfigBuilder {
-        MatcherConfigBuilder { specs: vec!["HTTP/1.1".to_compact_string()] }
+        MatcherConfigBuilder {
+            specs: vec!["HTTP/1.1".to_compact_string()],
+        }
     }
 
     /// Return spec
@@ -103,7 +102,10 @@ pub struct VersionMatcher {
 impl VersionMatcher {
     /// Create a new header matcher
     pub fn new(config: MatcherConfig) -> Self {
-        VersionMatcher { config, program: None }
+        VersionMatcher {
+            config,
+            program: None,
+        }
     }
 }
 
@@ -111,11 +113,7 @@ impl Matcher for VersionMatcher {
     fn compile(&mut self, engine: Arc<Env>) -> VetisResult<()> {
         self.program = Some(
             engine
-                .compile(
-                    &self
-                        .config
-                        .to_string(),
-                )
+                .compile(&self.config.to_string())
                 .map_err(|e| VetisError::matcher(e.to_compact_string()))?,
         );
         Ok(())
@@ -126,6 +124,10 @@ impl Matcher for VersionMatcher {
             return false;
         };
 
-        if let Ok(Bool(res)) = program.execute(context) { res } else { false }
+        if let Ok(Bool(res)) = program.execute(context) {
+            res
+        } else {
+            false
+        }
     }
 }

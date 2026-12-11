@@ -49,12 +49,8 @@ impl<'a> MatcherConfigBuilder<'a> {
     /// * `VetisResult<MatcherConfig>` - The `MatcherConfig` with the configured settings.
     pub fn build(self) -> VetisResult<MatcherConfig> {
         Ok(MatcherConfig {
-            param: self
-                .param
-                .to_compact_string(),
-            value: self
-                .value
-                .to_compact_string(),
+            param: self.param.to_compact_string(),
+            value: self.value.to_compact_string(),
         })
     }
 }
@@ -105,7 +101,10 @@ impl MatcherConfig {
     ///
     /// * `MatcherConfigBuilder` - The builder.
     pub fn builder<'a>() -> MatcherConfigBuilder<'a> {
-        MatcherConfigBuilder { param: "HOST", value: "localhost" }
+        MatcherConfigBuilder {
+            param: "HOST",
+            value: "localhost",
+        }
     }
 
     /// Return param
@@ -154,7 +153,10 @@ pub struct QueryMatcher {
 impl QueryMatcher {
     /// Create a new header matcher
     pub fn new(config: MatcherConfig) -> Self {
-        QueryMatcher { config, program: None }
+        QueryMatcher {
+            config,
+            program: None,
+        }
     }
 
     /// Return reference to the hook configuration
@@ -172,11 +174,7 @@ impl Matcher for QueryMatcher {
     fn compile(&mut self, engine: Arc<Env>) -> VetisResult<()> {
         self.program = Some(
             engine
-                .compile(
-                    &self
-                        .config
-                        .to_string(),
-                )
+                .compile(&self.config.to_string())
                 .map_err(|e| VetisError::matcher(e.to_compact_string()))?,
         );
         Ok(())
@@ -187,6 +185,10 @@ impl Matcher for QueryMatcher {
             return false;
         };
 
-        if let Ok(Bool(res)) = program.execute(context) { res } else { false }
+        if let Ok(Bool(res)) = program.execute(context) {
+            res
+        } else {
+            false
+        }
     }
 }

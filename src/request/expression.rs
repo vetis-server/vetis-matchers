@@ -26,7 +26,9 @@ impl MatcherConfigBuilder {
     ///
     /// * `VetisResult<MatcherConfig>` - The `MatcherConfig` with the configured settings.
     pub fn build(self) -> VetisResult<MatcherConfig> {
-        Ok(MatcherConfig { expression: self.expression })
+        Ok(MatcherConfig {
+            expression: self.expression,
+        })
     }
 }
 
@@ -59,7 +61,9 @@ impl MatcherConfig {
     ///
     /// * `MatcherConfigBuilder` - The builder.
     pub fn builder() -> MatcherConfigBuilder {
-        MatcherConfigBuilder { expression: "method == 'GET'".into() }
+        MatcherConfigBuilder {
+            expression: "method == 'GET'".into(),
+        }
     }
 
     /// Return expression
@@ -90,7 +94,10 @@ pub struct ExpressionMatcher {
 impl ExpressionMatcher {
     /// Create a new CEL expression matcher
     pub fn new(config: MatcherConfig) -> Self {
-        ExpressionMatcher { config, program: None }
+        ExpressionMatcher {
+            config,
+            program: None,
+        }
     }
 
     /// Return reference to the hook configuration
@@ -108,11 +115,7 @@ impl Matcher for ExpressionMatcher {
     fn compile(&mut self, engine: Arc<Env>) -> VetisResult<()> {
         self.program = Some(
             engine
-                .compile(
-                    &self
-                        .config
-                        .expression,
-                )
+                .compile(&self.config.expression)
                 .map_err(|e| VetisError::matcher(e.to_compact_string()))?,
         );
         Ok(())
@@ -123,6 +126,10 @@ impl Matcher for ExpressionMatcher {
             return false;
         };
 
-        if let Ok(Bool(res)) = program.execute(context) { res } else { false }
+        if let Ok(Bool(res)) = program.execute(context) {
+            res
+        } else {
+            false
+        }
     }
 }

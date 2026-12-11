@@ -26,23 +26,15 @@ fn test_client_ip() {
     let request = create_request();
     let request_ref = request.as_ref();
     let mut env = Env::stdlib();
-    env.add_library(Network::default())
-        .unwrap();
-    env.add_library(request::Request::default())
-        .unwrap();
+    env.add_library(Network::default()).unwrap();
+    env.add_library(request::Request::default()).unwrap();
 
     let env = Arc::new(env);
-    let program = env
-        .compile("client_ip('192.168.0.0/24')")
-        .unwrap();
+    let program = env.compile("client_ip('192.168.0.0/24')").unwrap();
     let mut context = Context::with_env(env.clone());
-    context
-        .add_variable("request", &request_ref)
-        .unwrap();
+    context.add_variable("request", &request_ref).unwrap();
 
-    let value = program
-        .execute(&context)
-        .unwrap();
+    let value = program.execute(&context).unwrap();
 
     assert!(matches!(value, cel::Value::Bool(value) if value ))
 }
@@ -52,21 +44,14 @@ fn test_method() {
     let request = create_request();
     let request_ref = request.as_ref();
     let mut env = Env::stdlib();
-    env.add_library(request::Request::default())
-        .unwrap();
+    env.add_library(request::Request::default()).unwrap();
 
     let env = Arc::new(env);
-    let program = env
-        .compile("method('POST', 'DELETE', 'GET')")
-        .unwrap();
+    let program = env.compile("method('POST', 'DELETE', 'GET')").unwrap();
     let mut context = Context::with_env(env.clone());
-    context
-        .add_variable("request", &request_ref)
-        .unwrap();
+    context.add_variable("request", &request_ref).unwrap();
 
-    let value = program
-        .execute(&context)
-        .unwrap();
+    let value = program.execute(&context).unwrap();
 
     assert!(matches!(value, cel::Value::Bool(value) if value ))
 }
@@ -76,21 +61,16 @@ fn test_host() {
     let request = create_request();
     let request_ref = request.as_ref();
     let mut env = Env::stdlib();
-    env.add_library(request::Request::default())
-        .unwrap();
+    env.add_library(request::Request::default()).unwrap();
 
     let env = Arc::new(env);
     let program = env
         .compile("host('www.apple.com', 'localhost', 'www.google.com')")
         .unwrap();
     let mut context = Context::with_env(env.clone());
-    context
-        .add_variable("request", &request_ref)
-        .unwrap();
+    context.add_variable("request", &request_ref).unwrap();
 
-    let value = program
-        .execute(&context)
-        .unwrap();
+    let value = program.execute(&context).unwrap();
 
     assert!(matches!(value, cel::Value::Bool(value) if value ))
 }
@@ -100,21 +80,14 @@ fn test_scheme() {
     let request = create_request();
     let request_ref = request.as_ref();
     let mut env = Env::stdlib();
-    env.add_library(request::Request::default())
-        .unwrap();
+    env.add_library(request::Request::default()).unwrap();
 
     let env = Arc::new(env);
-    let program = env
-        .compile("scheme('ws', 'https', 'http')")
-        .unwrap();
+    let program = env.compile("scheme('ws', 'https', 'http')").unwrap();
     let mut context = Context::with_env(env.clone());
-    context
-        .add_variable("request", &request_ref)
-        .unwrap();
+    context.add_variable("request", &request_ref).unwrap();
 
-    let value = program
-        .execute(&context)
-        .unwrap();
+    let value = program.execute(&context).unwrap();
 
     assert!(matches!(value, cel::Value::Bool(value) if value ))
 }
@@ -124,21 +97,14 @@ fn test_version() {
     let request = create_request();
     let request_ref = request.as_ref();
     let mut env = Env::stdlib();
-    env.add_library(request::Request::default())
-        .unwrap();
+    env.add_library(request::Request::default()).unwrap();
 
     let env = Arc::new(env);
-    let program = env
-        .compile("version('HTTP/3.0', 'HTTP/1.1')")
-        .unwrap();
+    let program = env.compile("version('HTTP/3.0', 'HTTP/1.1')").unwrap();
     let mut context = Context::with_env(env.clone());
-    context
-        .add_variable("request", &request_ref)
-        .unwrap();
+    context.add_variable("request", &request_ref).unwrap();
 
-    let value = program
-        .execute(&context)
-        .unwrap();
+    let value = program.execute(&context).unwrap();
 
     assert!(matches!(value, cel::Value::Bool(value) if value ))
 }

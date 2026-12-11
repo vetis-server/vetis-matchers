@@ -30,9 +30,7 @@ impl<'a> MatcherConfigBuilder<'a> {
     /// * `VetisResult<MatcherConfig>` - The `MatcherConfig` with the configured settings.
     pub fn build(self) -> VetisResult<MatcherConfig> {
         Ok(MatcherConfig {
-            pattern: self
-                .pattern
-                .to_compact_string(),
+            pattern: self.pattern.to_compact_string(),
         })
     }
 }
@@ -56,9 +54,7 @@ impl Display for MatcherConfig {
 
 impl Debug for MatcherConfig {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_tuple("url_pattern")
-            .field(&self.pattern)
-            .finish()
+        f.debug_tuple("url_pattern").field(&self.pattern).finish()
     }
 }
 
@@ -80,7 +76,9 @@ impl MatcherConfig {
     ///
     /// * `MatcherConfigBuilder` - The builder.
     pub fn builder<'a>() -> MatcherConfigBuilder<'a> {
-        MatcherConfigBuilder { pattern: "https://api.*/" }
+        MatcherConfigBuilder {
+            pattern: "https://api.*/",
+        }
     }
 
     /// Return pattern
@@ -111,7 +109,10 @@ pub struct UrlPatternMatcher {
 impl UrlPatternMatcher {
     /// Create a new header matcher
     pub fn new(config: MatcherConfig) -> Self {
-        UrlPatternMatcher { config, program: None }
+        UrlPatternMatcher {
+            config,
+            program: None,
+        }
     }
 
     /// Return reference to the hook configuration
@@ -129,11 +130,7 @@ impl Matcher for UrlPatternMatcher {
     fn compile(&mut self, engine: Arc<Env>) -> VetisResult<()> {
         self.program = Some(
             engine
-                .compile(
-                    &self
-                        .config
-                        .to_string(),
-                )
+                .compile(&self.config.to_string())
                 .map_err(|e| VetisError::matcher(e.to_compact_string()))?,
         );
         Ok(())
@@ -144,6 +141,10 @@ impl Matcher for UrlPatternMatcher {
             return false;
         };
 
-        if let Ok(Bool(res)) = program.execute(context) { res } else { false }
+        if let Ok(Bool(res)) = program.execute(context) {
+            res
+        } else {
+            false
+        }
     }
 }

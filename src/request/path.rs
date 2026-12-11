@@ -23,8 +23,7 @@ impl MatcherConfigBuilder {
     ///
     /// * `Self` - The builder.
     pub fn add_path(mut self, path: &str) -> Self {
-        self.paths
-            .push(path.to_compact_string());
+        self.paths.push(path.to_compact_string());
         self
     }
 
@@ -35,9 +34,7 @@ impl MatcherConfigBuilder {
     /// * `VetisResult<MatcherConfig>` - The `MatcherConfig` with the configured settings.
     pub fn build(self) -> VetisResult<MatcherConfig> {
         Ok(MatcherConfig {
-            paths: self
-                .paths
-                .into_boxed_slice(),
+            paths: self.paths.into_boxed_slice(),
         })
     }
 }
@@ -120,7 +117,10 @@ impl PathMatcher {
     ///
     /// * `config` - Matcher configuration
     pub fn new(config: MatcherConfig) -> Self {
-        PathMatcher { config, program: None }
+        PathMatcher {
+            config,
+            program: None,
+        }
     }
 
     /// Return reference to the hook configuration
@@ -136,17 +136,11 @@ impl PathMatcher {
 
 impl Matcher for PathMatcher {
     fn compile(&mut self, engine: Arc<Env>) -> VetisResult<()> {
-        let paths = self
-            .config
-            .paths_mut();
+        let paths = self.config.paths_mut();
         paths.sort_by(|a, b| b.cmp(a));
         self.program = Some(
             engine
-                .compile(
-                    &self
-                        .config
-                        .to_string(),
-                )
+                .compile(&self.config.to_string())
                 .map_err(|e| VetisError::matcher(e.to_compact_string()))?,
         );
         Ok(())
@@ -157,6 +151,10 @@ impl Matcher for PathMatcher {
             return false;
         };
 
-        if let Ok(Bool(res)) = program.execute(context) { res } else { false }
+        if let Ok(Bool(res)) = program.execute(context) {
+            res
+        } else {
+            false
+        }
     }
 }

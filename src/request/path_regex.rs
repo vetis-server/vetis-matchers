@@ -30,9 +30,7 @@ impl<'a> MatcherConfigBuilder<'a> {
     /// * `VetisResult<MatcherConfig>` - The `MatcherConfig` with the configured settings.
     pub fn build(self) -> VetisResult<MatcherConfig> {
         Ok(MatcherConfig {
-            pattern: self
-                .pattern
-                .to_compact_string(),
+            pattern: self.pattern.to_compact_string(),
         })
     }
 }
@@ -56,9 +54,7 @@ impl Display for MatcherConfig {
 
 impl Debug for MatcherConfig {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_tuple("path_regex")
-            .field(&self.pattern)
-            .finish()
+        f.debug_tuple("path_regex").field(&self.pattern).finish()
     }
 }
 
@@ -111,7 +107,10 @@ pub struct PathRegexMatcher {
 impl PathRegexMatcher {
     /// Create a new header matcher
     pub fn new(config: MatcherConfig) -> Self {
-        PathRegexMatcher { config, program: None }
+        PathRegexMatcher {
+            config,
+            program: None,
+        }
     }
 
     /// Return reference to the hook configuration
@@ -129,11 +128,7 @@ impl Matcher for PathRegexMatcher {
     fn compile(&mut self, engine: Arc<Env>) -> VetisResult<()> {
         self.program = Some(
             engine
-                .compile(
-                    &self
-                        .config
-                        .to_string(),
-                )
+                .compile(&self.config.to_string())
                 .map_err(|e| VetisError::matcher(e.to_compact_string()))?,
         );
         Ok(())
@@ -144,6 +139,10 @@ impl Matcher for PathRegexMatcher {
             return false;
         };
 
-        if let Ok(Bool(res)) = program.execute(context) { res } else { false }
+        if let Ok(Bool(res)) = program.execute(context) {
+            res
+        } else {
+            false
+        }
     }
 }

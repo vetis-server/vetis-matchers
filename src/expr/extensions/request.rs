@@ -148,22 +148,23 @@ fn contains_ip(
         args: vec![accu, contains_ip_call],
     }));
     let result = helper.next_expr(Expr::Ident(ACCUMULATOR.to_string()));
-    Ok(Some(helper.next_expr(Expr::Comprehension(Box::new(ComprehensionExpr {
-        iter_range: array,
-        iter_var: "range".to_owned(),
-        iter_var2: None,
-        accu_var: ACCUMULATOR.to_string(),
-        accu_init: init,
-        loop_cond: condition,
-        loop_step: step,
-        result,
-    })))))
+    Ok(Some(helper.next_expr(Expr::Comprehension(Box::new(
+        ComprehensionExpr {
+            iter_range: array,
+            iter_var: "range".to_owned(),
+            iter_var2: None,
+            accu_var: ACCUMULATOR.to_string(),
+            accu_init: init,
+            loop_cond: condition,
+            loop_step: step,
+            result,
+        },
+    )))))
 }
 
 fn contains(map: &CelMap, args: &CelList, field: &str) -> CelBool {
     if let Some((_, val)) = map.get_key_value(&CelMapKey::String(field.into())) {
-        args.contains(val)
-            .into()
+        args.contains(val).into()
     } else {
         CelBool::FALSE
     }
@@ -181,7 +182,9 @@ pub fn header_regex(request: &CelMap, field: &CelString, pattern: &CelString) ->
     }
 
     if let Some((_, val)) = request.get_key_value(&CelMapKey::String("headers".into())) {
-        let Some(map) = val.downcast_ref::<CelMap>() else { return CelBool::FALSE };
+        let Some(map) = val.downcast_ref::<CelMap>() else {
+            return CelBool::FALSE;
+        };
         if let Some(header) = map.get(&CelMapKey::String(field.to_owned()))
             && let Some(header_value) = header.downcast_ref::<CelString>()
         {
@@ -198,9 +201,7 @@ pub fn header_regex(request: &CelMap, field: &CelString, pattern: &CelString) ->
             }) else {
                 return CelBool::FALSE;
             };
-            regex
-                .is_match(header_value.inner())
-                .into()
+            regex.is_match(header_value.inner()).into()
         } else {
             CelBool::FALSE
         }
@@ -212,7 +213,9 @@ pub fn header_regex(request: &CelMap, field: &CelString, pattern: &CelString) ->
 /// Check if request header field has this value
 pub fn header(request: &CelMap, field: &CelString, value: &CelString) -> CelBool {
     if let Some((_, val)) = request.get_key_value(&CelMapKey::from("headers")) {
-        let Some(map) = val.downcast_ref::<CelMap>() else { return CelBool::FALSE };
+        let Some(map) = val.downcast_ref::<CelMap>() else {
+            return CelBool::FALSE;
+        };
         if let Some(header) = map.get(&CelMapKey::from(field.inner()))
             && let Some(header_value) = header.downcast_ref::<CelString>()
         {
@@ -242,7 +245,9 @@ pub fn version(request: &CelMap, args: &CelList) -> CelBool {
 
 fn path(request: &CelMap, args: &CelList) -> CelBool {
     if let Some((_, val)) = request.get_key_value(&CelMapKey::from("path")) {
-        let Some(val) = val.downcast_ref::<CelString>() else { return CelBool::FALSE };
+        let Some(val) = val.downcast_ref::<CelString>() else {
+            return CelBool::FALSE;
+        };
         args.iter()
             .any(|path| {
                 if let Some(path) = path.downcast_ref::<CelString>() {
@@ -264,7 +269,9 @@ fn path_regex(request: &CelMap, pattern: &CelString) -> CelBool {
     }
 
     if let Some((_, val)) = request.get_key_value(&CelMapKey::from("path")) {
-        let Some(val) = val.downcast_ref::<CelString>() else { return CelBool::FALSE };
+        let Some(val) = val.downcast_ref::<CelString>() else {
+            return CelBool::FALSE;
+        };
         let Ok(regex) = regex_cache().try_get_with(pattern.to_string(), || {
             RegexBuilder::new(pattern)
                 .size_limit(512 * 1024) // 512 KB max compiled size
@@ -274,9 +281,7 @@ fn path_regex(request: &CelMap, pattern: &CelString) -> CelBool {
         }) else {
             return CelBool::FALSE;
         };
-        regex
-            .is_match(val)
-            .into()
+        regex.is_match(val).into()
     } else {
         CelBool::FALSE
     }
@@ -284,15 +289,16 @@ fn path_regex(request: &CelMap, pattern: &CelString) -> CelBool {
 
 fn query(request: &CelMap, query: &CelMap) -> CelBool {
     if let Some((_, val)) = request.get_key_value(&CelMapKey::from("query")) {
-        let Some(val) = val.downcast_ref::<CelString>() else { return CelBool::FALSE };
+        let Some(val) = val.downcast_ref::<CelString>() else {
+            return CelBool::FALSE;
+        };
         val.split("&")
             .any(|pair| {
-                let Some((key, value)) = pair.split_once('=') else { return false };
+                let Some((key, value)) = pair.split_once('=') else {
+                    return false;
+                };
                 if let Some((_, query_val)) = query.get_key_value(&CelMapKey::from(key)) {
-                    match query_val
-                        .get_type()
-                        .kind()
-                    {
+                    match query_val.get_type().kind() {
                         Kind::List => {
                             if let Some(list) = query_val.downcast_ref::<CelList>() {
                                 let val: Box<dyn Val> = Box::new(CelString::from(value));

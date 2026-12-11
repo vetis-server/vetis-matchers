@@ -76,8 +76,7 @@ impl MatcherConfig {
     ///
     /// * `&dyn vetis::matcher::MatcherConfig` - Matcher config.
     pub fn matcher(&self) -> &dyn vetis::matcher::MatcherConfig {
-        self.matcher
-            .as_ref()
+        self.matcher.as_ref()
     }
 }
 
@@ -90,9 +89,7 @@ impl NotMatcher {
     /// Create a new header matcher
     pub fn new(config: MatcherConfig) -> Self {
         NotMatcher {
-            inner: config
-                .matcher
-                .boxed_matcher(),
+            inner: config.matcher.boxed_matcher(),
         }
     }
 
@@ -109,13 +106,10 @@ impl NotMatcher {
 
 impl Matcher for NotMatcher {
     fn compile(&mut self, engine: Arc<Env>) -> VetisResult<()> {
-        self.inner
-            .compile(engine)
+        self.inner.compile(engine)
     }
 
     fn is_match(&self, context: &Context) -> bool {
-        !self
-            .inner
-            .is_match(context)
+        !self.inner.is_match(context)
     }
 }

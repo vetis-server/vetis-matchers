@@ -19,8 +19,7 @@ impl MatcherConfigBuilder {
     ///
     /// * `Self` - The builder.
     pub fn add_proto(mut self, proto: &str) -> Self {
-        self.protos
-            .push(proto.to_compact_string());
+        self.protos.push(proto.to_compact_string());
         self
     }
 
@@ -31,9 +30,7 @@ impl MatcherConfigBuilder {
     /// * `VetisResult<MatcherConfig>` - The `MatcherConfig` with the configured settings.
     pub fn build(self) -> VetisResult<MatcherConfig> {
         Ok(MatcherConfig {
-            protos: self
-                .protos
-                .into_boxed_slice(),
+            protos: self.protos.into_boxed_slice(),
         })
     }
 }
@@ -51,23 +48,14 @@ pub struct MatcherConfig {
 
 impl Display for MatcherConfig {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(
-            f,
-            "scheme({:?})",
-            self.protos
-                .join(",")
-        )
+        write!(f, "scheme({:?})", self.protos.join(","))
     }
 }
 
 impl Debug for MatcherConfig {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_tuple("scheme")
-            .field(
-                &self
-                    .protos
-                    .join(","),
-            )
+            .field(&self.protos.join(","))
             .finish()
     }
 }
@@ -90,7 +78,9 @@ impl MatcherConfig {
     ///
     /// * `MatcherConfigBuilder` - The builder.
     pub fn builder() -> MatcherConfigBuilder {
-        MatcherConfigBuilder { protos: vec!["https".to_compact_string()] }
+        MatcherConfigBuilder {
+            protos: vec!["https".to_compact_string()],
+        }
     }
 
     /// Return protos
@@ -121,7 +111,10 @@ pub struct SchemeMatcher {
 impl SchemeMatcher {
     /// Create a new header matcher
     pub fn new(config: MatcherConfig) -> Self {
-        SchemeMatcher { config, program: None }
+        SchemeMatcher {
+            config,
+            program: None,
+        }
     }
 
     /// Return reference to the hook configuration
@@ -139,11 +132,7 @@ impl Matcher for SchemeMatcher {
     fn compile(&mut self, engine: Arc<Env>) -> VetisResult<()> {
         self.program = Some(
             engine
-                .compile(
-                    &self
-                        .config
-                        .to_string(),
-                )
+                .compile(&self.config.to_string())
                 .map_err(|e| VetisError::matcher(e.to_compact_string()))?,
         );
         Ok(())
@@ -154,6 +143,10 @@ impl Matcher for SchemeMatcher {
             return false;
         };
 
-        if let Ok(Bool(res)) = program.execute(context) { res } else { false }
+        if let Ok(Bool(res)) = program.execute(context) {
+            res
+        } else {
+            false
+        }
     }
 }

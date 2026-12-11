@@ -37,7 +37,9 @@ impl Library for Response {
 /// Check if response header field has this value
 pub fn header(response: &CelMap, field: &CelString, value: &CelString) -> CelBool {
     if let Some((_, val)) = response.get_key_value(&CelMapKey::from("headers")) {
-        let Some(map) = val.downcast_ref::<CelMap>() else { return CelBool::FALSE };
+        let Some(map) = val.downcast_ref::<CelMap>() else {
+            return CelBool::FALSE;
+        };
         if let Some(header) = map.get(&CelMapKey::from(field.inner()))
             && let Some(header_value) = header.downcast_ref::<CelString>()
         {
@@ -53,10 +55,14 @@ pub fn header(response: &CelMap, field: &CelString, value: &CelString) -> CelBoo
 /// Check if response has this status code
 fn status(response: &CelMap, args: &CelList) -> CelBool {
     if let Some((_, val)) = response.get_key_value(&CelMapKey::String("status".into())) {
-        let Some(val) = val.downcast_ref::<CelString>() else { return CelBool::FALSE };
+        let Some(val) = val.downcast_ref::<CelString>() else {
+            return CelBool::FALSE;
+        };
         args.iter()
             .any(|status| {
-                let Some(code) = status.downcast_ref::<CelString>() else { return false };
+                let Some(code) = status.downcast_ref::<CelString>() else {
+                    return false;
+                };
                 match code.inner() {
                     "2xx" | "2XX" => dowild("2*".as_bytes(), val.as_bytes()),
                     "3xx" | "3XX" => dowild("3*".as_bytes(), val.as_bytes()),

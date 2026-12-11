@@ -19,8 +19,7 @@ impl MatcherConfigBuilder {
     ///
     /// * `Self` - The builder.
     pub fn range(mut self, range: &str) -> Self {
-        self.ranges
-            .push(range.to_compact_string());
+        self.ranges.push(range.to_compact_string());
         self
     }
 
@@ -31,9 +30,7 @@ impl MatcherConfigBuilder {
     /// * `VetisResult<MatcherConfig>` - The `MatcherConfig` with the configured settings.
     pub fn build(self) -> VetisResult<MatcherConfig> {
         Ok(MatcherConfig {
-            ranges: self
-                .ranges
-                .into_boxed_slice(),
+            ranges: self.ranges.into_boxed_slice(),
         })
     }
 }
@@ -51,23 +48,14 @@ pub struct MatcherConfig {
 
 impl Display for MatcherConfig {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(
-            f,
-            "client_ips({:?})",
-            self.ranges
-                .join(",")
-        )
+        write!(f, "client_ips({:?})", self.ranges.join(","))
     }
 }
 
 impl Debug for MatcherConfig {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_tuple("client_ip")
-            .field(
-                &self
-                    .ranges
-                    .join(","),
-            )
+            .field(&self.ranges.join(","))
             .finish()
     }
 }
@@ -90,7 +78,9 @@ impl MatcherConfig {
     ///
     /// * `MatcherConfigBuilder` - The builder.
     pub fn builder() -> MatcherConfigBuilder {
-        MatcherConfigBuilder { ranges: vec!["192.168.0.1/24".to_compact_string()] }
+        MatcherConfigBuilder {
+            ranges: vec!["192.168.0.1/24".to_compact_string()],
+        }
     }
 
     /// Return field
@@ -121,7 +111,10 @@ pub struct ClientIpMatcher {
 impl ClientIpMatcher {
     /// Create a new header matcher
     pub fn new(config: MatcherConfig) -> Self {
-        ClientIpMatcher { config, program: None }
+        ClientIpMatcher {
+            config,
+            program: None,
+        }
     }
 
     /// Return reference to the hook configuration
@@ -139,11 +132,7 @@ impl Matcher for ClientIpMatcher {
     fn compile(&mut self, engine: Arc<Env>) -> VetisResult<()> {
         self.program = Some(
             engine
-                .compile(
-                    &self
-                        .config
-                        .to_string(),
-                )
+                .compile(&self.config.to_string())
                 .map_err(|e| VetisError::matcher(e.to_compact_string()))?,
         );
         Ok(())
@@ -154,6 +143,10 @@ impl Matcher for ClientIpMatcher {
             return false;
         };
 
-        if let Ok(Bool(res)) = program.execute(context) { res } else { false }
+        if let Ok(Bool(res)) = program.execute(context) {
+            res
+        } else {
+            false
+        }
     }
 }
