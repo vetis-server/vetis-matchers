@@ -14,24 +14,12 @@ pub struct MatcherConfigBuilder {
 
 impl MatcherConfigBuilder {
     /// Allow set a path
-    ///
-    /// # Arguments
-    ///
-    /// * `path` - Path to add to matcher
-    ///
-    /// # Returns
-    ///
-    /// * `Self` - The builder.
     pub fn add_path(mut self, path: &str) -> Self {
         self.paths.push(path.to_compact_string());
         self
     }
 
     /// Build the `MatcherConfig` with the configured settings.
-    ///
-    /// # Returns
-    ///
-    /// * `VetisResult<MatcherConfig>` - The `MatcherConfig` with the configured settings.
     pub fn build(self) -> VetisResult<MatcherConfig> {
         Ok(MatcherConfig {
             paths: self.paths.into_boxed_slice(),
@@ -77,28 +65,16 @@ impl vetis::matcher::MatcherConfig for MatcherConfig {
 
 impl MatcherConfig {
     /// Creates a new `MatcherConfigBuilder` with default settings.
-    ///
-    /// # Returns
-    ///
-    /// * `MatcherConfigBuilder` - The builder.
     pub fn builder() -> MatcherConfigBuilder {
         MatcherConfigBuilder { paths: vec![] }
     }
 
     /// Return paths
-    ///
-    /// # Returns
-    ///
-    /// * `&Box<[Str]> ` - List of paths.
     pub fn paths(&self) -> &[Str] {
         &self.paths
     }
 
     /// Return mutable paths
-    ///
-    /// # Returns
-    ///
-    /// * `&mut Box<[Str]>` - Mutable list of paths.
     pub fn paths_mut(&mut self) -> &mut [Str] {
         &mut self.paths
     }
@@ -112,10 +88,6 @@ pub struct PathMatcher {
 
 impl PathMatcher {
     /// Create a new path matcher
-    ///
-    /// # Arguments
-    ///
-    /// * `config` - Matcher configuration
     pub fn new(config: MatcherConfig) -> Self {
         PathMatcher {
             config,

@@ -11,20 +11,12 @@ pub struct MatcherConfigBuilder {
 
 impl MatcherConfigBuilder {
     /// Allow set a expression
-    ///
-    /// # Returns
-    ///
-    /// * `Self` - The builder.
     pub fn expression(mut self, expression: &str) -> Self {
         self.expression = expression.into();
         self
     }
 
     /// Build the `MatcherConfig` with the configured settings.
-    ///
-    /// # Returns
-    ///
-    /// * `VetisResult<MatcherConfig>` - The `MatcherConfig` with the configured settings.
     pub fn build(self) -> VetisResult<MatcherConfig> {
         Ok(MatcherConfig {
             expression: self.expression,
@@ -56,10 +48,6 @@ impl vetis::matcher::MatcherConfig for MatcherConfig {
 
 impl MatcherConfig {
     /// Creates a new `MatcherConfigBuilder` with default settings.
-    ///
-    /// # Returns
-    ///
-    /// * `MatcherConfigBuilder` - The builder.
     pub fn builder() -> MatcherConfigBuilder {
         MatcherConfigBuilder {
             expression: "method == 'GET'".into(),
@@ -67,19 +55,11 @@ impl MatcherConfig {
     }
 
     /// Return expression
-    ///
-    /// # Returns
-    ///
-    /// * `&String` - Rewrite mode.
     pub fn expression(&self) -> &str {
         &self.expression
     }
 
     /// Return mutable expression
-    ///
-    /// # Returns
-    ///
-    /// * `&mut String` - Rewrite mode.
     pub fn expression_mut(&mut self) -> &mut Str {
         &mut self.expression
     }

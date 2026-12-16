@@ -14,20 +14,12 @@ pub struct MatcherConfigBuilder {
 
 impl MatcherConfigBuilder {
     /// Allow add a proto
-    ///
-    /// # Returns
-    ///
-    /// * `Self` - The builder.
     pub fn add_proto(mut self, proto: &str) -> Self {
         self.protos.push(proto.to_compact_string());
         self
     }
 
     /// Build the `MatcherConfig` with the configured settings.
-    ///
-    /// # Returns
-    ///
-    /// * `VetisResult<MatcherConfig>` - The `MatcherConfig` with the configured settings.
     pub fn build(self) -> VetisResult<MatcherConfig> {
         Ok(MatcherConfig {
             protos: self.protos.into_boxed_slice(),
@@ -73,10 +65,6 @@ impl vetis::matcher::MatcherConfig for MatcherConfig {
 
 impl MatcherConfig {
     /// Creates a new `MatcherConfigBuilder` with default settings.
-    ///
-    /// # Returns
-    ///
-    /// * `MatcherConfigBuilder` - The builder.
     pub fn builder() -> MatcherConfigBuilder {
         MatcherConfigBuilder {
             protos: vec!["https".to_compact_string()],
@@ -84,19 +72,11 @@ impl MatcherConfig {
     }
 
     /// Return protos
-    ///
-    /// # Returns
-    ///
-    /// * `&Box<[Str]>` - Protocols versions.
     pub fn protos(&self) -> &[Str] {
         &self.protos
     }
 
     /// Return mutable reference to the protos
-    ///
-    /// # Returns
-    ///
-    /// * `&mut [Str]` - Protocols versions.
     pub fn protos_mut(&mut self) -> &mut [Str] {
         &mut self.protos
     }

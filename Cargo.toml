@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT OR Apache-2.0"
 keywords = ["http", "modules", "server", "rest-server"]
 publish = true
-rust-version = "1.86.0"
+rust-version = "1.90.0"
 
 [lints.cargo]
 unused_dependencies = "deny"
@@ -27,11 +27,11 @@ regex = "1.13.1"
 serde = { version = "1.0.230", features = ["derive"] }
 simplematch = "0.3.1"
 typetag = "0.2.21"
-vetis = { path = "../vetis/vetis" }
+vetis = { version = "0.1.7" }
 
 [dev-dependencies]
-caramelo = "0.1.6"
-deboa = { version = "0.1.8" }
+caramelo = "0.1.7"
+deboa = { version = "0.1.9" }
 deboa-tokio = { version = "0.2.0", default-features = false, features = [
   "http2",
   "rust-tls",

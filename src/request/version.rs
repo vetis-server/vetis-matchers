@@ -14,20 +14,12 @@ pub struct MatcherConfigBuilder {
 
 impl MatcherConfigBuilder {
     /// Allow set a version spec
-    ///
-    /// # Returns
-    ///
-    /// * `Self` - The builder.
     pub fn add_spec(mut self, spec: &str) -> Self {
         self.specs.push(spec.to_compact_string());
         self
     }
 
     /// Build the `MatcherConfig` with the configured settings.
-    ///
-    /// # Returns
-    ///
-    /// * `VetisResult<MatcherConfig>` - The `MatcherConfig` with the configured settings.
     pub fn build(self) -> VetisResult<MatcherConfig> {
         Ok(MatcherConfig {
             specs: self.specs.into_boxed_slice(),
@@ -72,11 +64,7 @@ impl vetis::matcher::MatcherConfig for MatcherConfig {
 }
 
 impl MatcherConfig {
-    /// Creates a new `MatcherConfigBuilder` with default settings.
-    ///
-    /// # Returns
-    ///
-    /// * `MatcherConfigBuilder` - The builder.
+    /// Creates a new `MatcherConfigBuilder` version matcher with default settings.
     pub fn builder() -> MatcherConfigBuilder {
         MatcherConfigBuilder {
             specs: vec!["HTTP/1.1".to_compact_string()],
@@ -84,10 +72,6 @@ impl MatcherConfig {
     }
 
     /// Return spec
-    ///
-    /// # Returns
-    ///
-    /// * `&[Str]` - Header field.
     pub fn specs(&self) -> &[Str] {
         &self.specs
     }

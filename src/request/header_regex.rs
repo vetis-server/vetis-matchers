@@ -15,38 +15,18 @@ pub struct MatcherConfigBuilder<'a> {
 
 impl<'a> MatcherConfigBuilder<'a> {
     /// Allow set a field
-    ///
-    /// # Arguments
-    ///
-    /// * `&str` = Field name
-    ///
-    /// # Returns
-    ///
-    /// * `Self` - The builder.
     pub fn field(mut self, field: &'a str) -> Self {
         self.field = field;
         self
     }
 
     /// Allow set a value
-    ///
-    /// # Arguments
-    ///
-    /// * `&str` = Field value
-    ///
-    /// # Returns
-    ///
-    /// * `Self` - The builder.
     pub fn value(mut self, value: &'a str) -> Self {
         self.value = value;
         self
     }
 
     /// Build the `MatcherConfig` with the configured settings.
-    ///
-    /// # Returns
-    ///
-    /// * `VetisResult<MatcherConfig>` - The `MatcherConfig` with the configured settings.
     pub fn build(self) -> VetisResult<MatcherConfig> {
         Ok(MatcherConfig {
             field: self.field.to_compact_string(),
@@ -96,10 +76,6 @@ impl vetis::matcher::MatcherConfig for MatcherConfig {
 
 impl MatcherConfig {
     /// Creates a new `MatcherConfigBuilder` with default settings.
-    ///
-    /// # Returns
-    ///
-    /// * `MatcherConfigBuilder` - The builder.
     pub fn builder<'a>() -> MatcherConfigBuilder<'a> {
         MatcherConfigBuilder {
             field: "HOST",
@@ -108,37 +84,21 @@ impl MatcherConfig {
     }
 
     /// Return field
-    ///
-    /// # Returns
-    ///
-    /// * `&str` - Header field.
     pub fn field(&self) -> &str {
         &self.field
     }
 
     /// Return mutable field
-    ///
-    /// # Returns
-    ///
-    /// * `&mut str` - Header field.
     pub fn field_mut(&mut self) -> &mut str {
         &mut self.field
     }
 
     /// Return value
-    ///
-    /// # Returns
-    ///
-    /// * `&str` - Header value.
     pub fn value(&self) -> &str {
         &self.value
     }
 
     /// Return mutable value
-    ///
-    /// # Returns
-    ///
-    /// * `&mut str` - Header value.
     pub fn value_mut(&mut self) -> &mut str {
         &mut self.value
     }

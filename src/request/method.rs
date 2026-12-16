@@ -15,20 +15,12 @@ pub struct MatcherConfigBuilder {
 
 impl MatcherConfigBuilder {
     /// Allow add a verb
-    ///
-    /// # Returns
-    ///
-    /// * `Self` - The builder.
     pub fn verbs(mut self, verb: &str) -> Self {
         self.verbs.push(verb.to_compact_string());
         self
     }
 
     /// Build the `MatcherConfig` with the configured settings.
-    ///
-    /// # Returns
-    ///
-    /// * `VetisResult<MatcherConfig>` - The `MatcherConfig` with the configured settings.
     pub fn build(self) -> VetisResult<MatcherConfig> {
         Ok(MatcherConfig {
             verbs: self.verbs.into_boxed_slice(),
@@ -37,7 +29,7 @@ impl MatcherConfigBuilder {
 }
 
 #[derive(Clone, Serialize, Deserialize)]
-/// A struct with request method matcher configuration.
+/// A struct with request configuration.
 ///
 /// # Field
 ///
@@ -74,10 +66,6 @@ impl vetis::matcher::MatcherConfig for MatcherConfig {
 
 impl MatcherConfig {
     /// Creates a new `MatcherConfigBuilder` with default settings.
-    ///
-    /// # Returns
-    ///
-    /// * `MatcherConfigBuilder` - The builder.
     pub fn builder() -> MatcherConfigBuilder {
         MatcherConfigBuilder {
             verbs: vec!["GET".to_compact_string()],
@@ -85,19 +73,11 @@ impl MatcherConfig {
     }
 
     /// Return verbs
-    ///
-    /// # Returns
-    ///
-    /// * `&[Str]` - Verbs.
     pub fn verbs(&self) -> &[Str] {
         &self.verbs
     }
 
     /// Return mutable reference to the verbs
-    ///
-    /// # Returns
-    ///
-    /// * `&mut [Str]` - Verbs.
     pub fn verbs_mut(&mut self) -> &mut [Str] {
         &mut self.verbs
     }

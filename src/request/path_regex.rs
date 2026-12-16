@@ -14,20 +14,12 @@ pub struct MatcherConfigBuilder<'a> {
 
 impl<'a> MatcherConfigBuilder<'a> {
     /// Allow set a pattern
-    ///
-    /// # Returns
-    ///
-    /// * `Self` - The builder.
     pub fn pattern(mut self, pattern: &'a str) -> Self {
         self.pattern = pattern;
         self
     }
 
     /// Build the `MatcherConfig` with the configured settings.
-    ///
-    /// # Returns
-    ///
-    /// * `VetisResult<MatcherConfig>` - The `MatcherConfig` with the configured settings.
     pub fn build(self) -> VetisResult<MatcherConfig> {
         Ok(MatcherConfig {
             pattern: self.pattern.to_compact_string(),
@@ -71,28 +63,16 @@ impl vetis::matcher::MatcherConfig for MatcherConfig {
 
 impl MatcherConfig {
     /// Creates a new `MatcherConfigBuilder` with default settings.
-    ///
-    /// # Returns
-    ///
-    /// * `MatcherConfigBuilder` - The builder.
     pub fn builder<'a>() -> MatcherConfigBuilder<'a> {
         MatcherConfigBuilder { pattern: "/api/,*" }
     }
 
     /// Return pattern
-    ///
-    /// # Returns
-    ///
-    /// * `&String` - Path pattern.
     pub fn pattern(&self) -> &str {
         &self.pattern
     }
 
     /// Return mutable reference to the pattern
-    ///
-    /// # Returns
-    ///
-    /// * `&mut String` - Path pattern.
     pub fn pattern_mut(&mut self) -> &mut str {
         &mut self.pattern
     }

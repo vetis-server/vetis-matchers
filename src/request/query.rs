@@ -15,38 +15,18 @@ pub struct MatcherConfigBuilder<'a> {
 
 impl<'a> MatcherConfigBuilder<'a> {
     /// Allow set a param
-    ///
-    /// # Arguments
-    ///
-    /// * `param` - A query param to match
-    ///
-    /// # Returns
-    ///
-    /// * `Self` - The builder.
     pub fn param(mut self, param: &'a str) -> Self {
         self.param = param;
         self
     }
 
     /// Allow set a value
-    ///
-    /// # Arguments
-    ///
-    /// * `value` - A value param to match
-    ///
-    /// # Returns
-    ///
-    /// * `Self` - The builder.
     pub fn value(mut self, value: &'a str) -> Self {
         self.value = value;
         self
     }
 
     /// Build the `MatcherConfig` with the configured settings.
-    ///
-    /// # Returns
-    ///
-    /// * `VetisResult<MatcherConfig>` - The `MatcherConfig` with the configured settings.
     pub fn build(self) -> VetisResult<MatcherConfig> {
         Ok(MatcherConfig {
             param: self.param.to_compact_string(),
@@ -96,10 +76,6 @@ impl vetis::matcher::MatcherConfig for MatcherConfig {
 
 impl MatcherConfig {
     /// Creates a new `MatcherConfigBuilder` with default settings.
-    ///
-    /// # Returns
-    ///
-    /// * `MatcherConfigBuilder` - The builder.
     pub fn builder<'a>() -> MatcherConfigBuilder<'a> {
         MatcherConfigBuilder {
             param: "HOST",
@@ -108,37 +84,21 @@ impl MatcherConfig {
     }
 
     /// Return param
-    ///
-    /// # Returns
-    ///
-    /// * `&str` - Query param.
     pub fn param(&self) -> &str {
         &self.param
     }
 
     /// Return mutable reference to the param
-    ///
-    /// # Returns
-    ///
-    /// * `&mut str` - Query param.
     pub fn param_mut(&mut self) -> &mut str {
         &mut self.param
     }
 
     /// Return value
-    ///
-    /// # Returns
-    ///
-    /// * `&str` - Header value.
     pub fn value(&self) -> &str {
         &self.value
     }
 
     /// Return mutable reference to the value
-    ///
-    /// # Returns
-    ///
-    /// * `&mut str` - Header value.
     pub fn value_mut(&mut self) -> &mut str {
         &mut self.value
     }
