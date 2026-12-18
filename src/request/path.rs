@@ -46,9 +46,7 @@ impl Display for MatcherConfig {
 
 impl Debug for MatcherConfig {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_tuple("method")
-            .field(&self.paths.join(","))
-            .finish()
+        f.debug_tuple("path").field(&self.paths.join(",")).finish()
     }
 }
 

@@ -2359,6 +2359,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "vetis-matchers"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "50d08ff260b3c16b7bea7c1b1ad3067b7a7c822ae3e44d873942ecfc342b1a6f"
+dependencies = [
+ "cel",
+ "compact_str",
+ "http",
+ "moka",
+ "regex",
+ "serde",
+ "simplematch",
+ "typetag",
+ "vetis",
+]
+
+[[package]]
 name = "vetis-tokio"
 version = "0.1.2"
 dependencies = [
@@ -2383,7 +2400,7 @@ dependencies = [
  "typetag",
  "urlencoding",
  "vetis",
- "vetis-matchers",
+ "vetis-matchers 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
 ]
 
 [[package]]
