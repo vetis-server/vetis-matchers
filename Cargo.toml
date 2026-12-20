@@ -27,7 +27,7 @@ regex = "1.13.1"
 serde = { version = "1.0.230", features = ["derive"] }
 simplematch = "0.3.1"
 typetag = "0.2.21"
-vetis = { version = "0.1.7" }
+vetis = { path = "../vetis/vetis" }
 
 [dev-dependencies]
 caramelo = "0.1.7"
