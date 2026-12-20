@@ -27,7 +27,7 @@ regex = "1.13.1"
 serde = { version = "1.0.230", features = ["derive"] }
 simplematch = "0.3.1"
 typetag = "0.2.21"
-vetis = { path = "../vetis/vetis" }
+vetis = { git = "https://github.com/vetis-server/vetis", branch = "api_fixes", default-features = false }
 
 [dev-dependencies]
 caramelo = "0.1.7"
@@ -40,4 +40,9 @@ deboa-tokio = { version = "0.2.0", default-features = false, features = [
 ] }
 serde_yaml_ng = "0.10.0"
 tokio = { version = "1.54.1", default-features = false, features = ["macros"] }
-vetis-tokio = { path = "../vetis-tokio" }
+vetis-tokio = { git = "https://github.com/vetis-server/vetis-tokio", branch = "modules_support" }
+
+# [patch."https://github.com/vetis-server/vetis"]
+# vetis = { path = "../vetis/vetis" }
+# [patch."https://github.com/vetis-server/vetis-tokio"]
+# vetis-tokio = { path = "../vetis-tokio" }
