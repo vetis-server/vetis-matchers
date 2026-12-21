@@ -3,10 +3,10 @@ use cel::{Context, Env, extensions::Network};
 use deboa_tokio::HttpBody;
 use http::{Method, Request as HttpRequest, Version};
 use std::{
-    net::{IpAddr, Ipv4Addr},
+    net::{IpAddr, Ipv4Addr, SocketAddr},
     sync::Arc,
 };
-use vetis::Request;
+use vetis::{Request, host::ClientContext};
 
 fn create_request() -> Request {
     let mut inner_request = HttpRequest::builder()
@@ -17,7 +17,10 @@ fn create_request() -> Request {
         .expect("Coult not create request");
     inner_request
         .extensions_mut()
-        .insert(IpAddr::V4(Ipv4Addr::new(192, 168, 0, 1)));
+        .insert(ClientContext::new(SocketAddr::new(
+            IpAddr::V4(Ipv4Addr::new(192, 168, 0, 1)),
+            90,
+        )));
     Request::new(inner_request)
 }
 

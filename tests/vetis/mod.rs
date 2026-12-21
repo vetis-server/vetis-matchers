@@ -1,4 +1,4 @@
-use crate::common::{CA_CERT, SERVER_CERT, SERVER_KEY};
+use crate::common::CA_CERT;
 use caramelo::{
     expect,
     matchers::{eq, truthy},
@@ -8,11 +8,11 @@ use deboa::{
     request,
 };
 use deboa_tokio::cert::DeboaCertificate;
-use http::{StatusCode, Version};
+use http::Version;
 use serde::Deserialize;
-use std::{net::Ipv4Addr, path::Path};
+use std::path::Path;
 use tokio::fs::read_to_string;
-use vetis::{VetisServer, VetisTestResult, host::HostConfig, security::TlsConfig};
+use vetis::{VetisServer, VetisTestResult};
 use vetis_tokio::{ServerConfig, Vetis};
 
 #[allow(unused)]
